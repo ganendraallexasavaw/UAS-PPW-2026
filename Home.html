@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loading Sanctuary...</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const mood = localStorage.getItem('userMoodName') || 'Calm';
+            window.location.replace(`${mood}.html`);
+        });
+    </script>
+  <style id="light-theme-style">
+    html.light-theme {
+      filter: invert(1) hue-rotate(180deg);
+      background-color: #ececea !important;
+    }
+    html.light-theme img, 
+    html.light-theme iframe, 
+    html.light-theme video {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
+  <script id="light-theme-script">
+    if (localStorage.getItem('pref_darkmode') === 'false') {
+      document.documentElement.classList.add('light-theme');
+    }
+  </script>
+</head>
+<body style="background-color: #131315;">
+  <script id="smart-overlay-script">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Identify if we are on a Mood Page (where music plays)
+      const isMoodPage = ['Calm.html', 'Energetic.html', 'Melancholic.html', 'Radiant.html'].some(p => window.location.pathname.endsWith(p));
+      
+      if (isMoodPage && !document.getElementById('app-overlay')) {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'app-overlay';
+          iframe.style.cssText = 'display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:9999; border:none; background-color:#131315;';
+          document.body.appendChild(iframe);
+          
+          window.addEventListener('message', (e) => {
+              if (e.data === 'closeOverlay') {
+                  iframe.style.display = 'none';
+                  iframe.src = '';
+                  document.body.style.overflow = '';
+              } else if (e.data && e.data.action === 'changeMood') {
+                  window.location.href = e.data.page;
+              }
+          });
+      }
+
+      // 2. Intercept Nav Clicks
+      const navLinks = document.querySelectorAll('nav a, nav button, [onclick^="window.location"]');
+      navLinks.forEach(link => {
+          const hasClick = link.getAttribute('onclick');
+          
+          link.addEventListener('click', (e) => {
+              let href = link.getAttribute('href');
+              if (!href && hasClick) {
+                  const match = hasClick.match(/'([^']+)'/);
+                  if(match) href = match[1];
+              }
+              if (!href) return;
+              if(!href.endsWith('.html') && !href.endsWith('.php')) return;
+              
+              if (window.self !== window.top) {
+                  // WE ARE INSIDE THE OVERLAY
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (href === 'Home.html') {
+                      window.parent.postMessage('closeOverlay', '*');
+                  } else {
+                      window.location.href = href; 
+                  }
+              } else {
+                  // WE ARE THE MAIN WINDOW
+                  if (isMoodPage) {
+                      if (href === 'History.html' || href === 'Profile.html' || href === 'Settings.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.body.style.overflow = 'hidden'; 
+                          document.getElementById('app-overlay').src = href;
+                          document.getElementById('app-overlay').style.display = 'block';
+                      } else if (href === 'Home.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.getElementById('app-overlay').style.display = 'none';
+                          document.getElementById('app-overlay').src = '';
+                          document.body.style.overflow = '';
+                      }
+                  }
+              }
+          }, true);
+      });
+      
+      // 3. Special handling for History cards inside the overlay
+      if (window.self !== window.top && window.location.pathname.endsWith('History.html')) {
+          const histContainer = document.getElementById('history-list');
+          if (histContainer) {
+              histContainer.addEventListener('click', (e) => {
+                  const item = e.target.closest('[onclick^="window.location"]');
+                  if (item) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const match = item.getAttribute('onclick').match(/'([^']+)'/);
+                      if (match) {
+                          window.parent.postMessage({action: 'changeMood', page: match[1]}, '*');
+                      }
+                  }
+              }, true); 
+          }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Digital Sanctuary - Mood Detection</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#4edea3",
+                        "primary": "#bec6e0",
+                        "surface": "#131315",
+                        "surface-container": "#1f1f21",
+                        "on-surface": "#e4e2e4",
+                        "on-surface-variant": "#c6c6cd",
+                        "background": "#131315",
+                        "mood-calm": "#4edea3",
+                        "mood-energetic": "#ff5722",
+                        "mood-melancholic": "#3f51b5",
+                        "mood-radiant": "#ffeb3b"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Montserrat"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            overflow: hidden;
+        }
+
+        .backdrop-blur-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .scanner-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #4edea3;
+            border-bottom-color: #bec6e0;
+            animation: spin 3s linear infinite;
+        }
+
+        .scanner-ring:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            animation-duration: 4s;
+        }
+
+        .scanner-ring:nth-child(2) {
+            width: 240px;
+            height: 240px;
+            animation-duration: 5s;
+            animation-direction: reverse;
+            border-top-color: #bec6e0;
+            border-bottom-color: #4edea3;
+        }
+
+        .scanner-ring:nth-child(3) {
+            width: 280px;
+            height: 280px;
+            animation-duration: 6s;
+            opacity: 0.5;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .pulse-core {
+            box-shadow: 0 0 40px rgba(78, 222, 163, 0.4);
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 20px rgba(78, 222, 163, 0.2);
+                transform: scale(0.95);
+            }
+
+            100% {
+                box-shadow: 0 0 60px rgba(78, 222, 163, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .mood-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mood-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .mood-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Mood specific glows */
+        .glow-calm:hover {
+            box-shadow: 0 0 20px rgba(78, 222, 163, 0.5);
+            border-color: #4edea3;
+        }
+
+        .glow-energetic:hover {
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.5);
+            border-color: #ff5722;
+        }
+
+        .glow-melancholic:hover {
+            box-shadow: 0 0 20px rgba(63, 81, 181, 0.5);
+            border-color: #3f51b5;
+        }
+
+        .glow-radiant:hover {
+            box-shadow: 0 0 20px rgba(255, 235, 59, 0.5);
+            border-color: #ffeb3b;
+        }
+    </style>
+  <style id="light-theme-style">
+    html.light-theme {
+      filter: invert(1) hue-rotate(180deg);
+      background-color: #ececea !important;
+    }
+    html.light-theme img, 
+    html.light-theme iframe, 
+    html.light-theme video {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
+  <script id="light-theme-script">
+    if (localStorage.getItem('pref_darkmode') === 'false') {
+      document.documentElement.classList.add('light-theme');
+    }
+  </script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center relative font-body-md">
+
+    <!-- Background Elements -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div id="bg-blob"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[100px] transition-colors duration-1000">
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex flex-col items-center w-full max-w-[600px] px-6">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="font-display-lg text-[32px] md:text-[40px] text-on-surface font-bold mb-2 transition-all duration-500"
+                id="title-text">
+                Detecting Mood
+            </h1>
+            <p class="text-on-surface-variant text-[16px]" id="subtitle-text">
+                Please look at the screen while our AI analyzes your emotional state...
+            </p>
+        </div>
+
+        <!-- Scanner Animation Area -->
+        <div class="relative w-[300px] h-[300px] flex items-center justify-center mb-12" id="scanner-area">
+            <div class="scanner-ring"></div>
+            <div class="scanner-ring"></div>
+            <div class="scanner-ring"></div>
+            <div class="w-[120px] h-[120px] rounded-full bg-surface-container flex items-center justify-center pulse-core border border-secondary/30 relative z-10 cursor-pointer"
+                onclick="skipScan()">
+                <span class="material-symbols-outlined text-[48px] text-secondary" id="center-icon">
+                    face
+                </span>
+            </div>
+            <!-- Progress text inside scanner -->
+            <div class="absolute bottom-[-40px] text-secondary font-bold tracking-widest text-sm" id="scan-progress">
+                ANALYZING 0%
+            </div>
+        </div>
+
+        <!-- Manual Selection (Hidden initially, shown after scan or skip) -->
+        <div id="manual-selection"
+            class="w-full grid grid-cols-2 gap-4 opacity-0 pointer-events-none transform translate-y-8 transition-all duration-1000 absolute top-1/2 mt-20">
+            <button onclick="selectMood('calm', '#4edea3', 'Calm')"
+                class="mood-btn glow-calm flex flex-col items-center justify-center gap-2 p-6 rounded-2xl bg-surface-container/50 border border-white/10 backdrop-blur-glass">
+                <span class="material-symbols-outlined text-[32px] text-mood-calm">water</span>
+                <span class="font-bold text-on-surface">Calm</span>
+            </button>
+            <button onclick="selectMood('energetic', '#ff5722', 'Energetic')"
+                class="mood-btn glow-energetic flex flex-col items-center justify-center gap-2 p-6 rounded-2xl bg-surface-container/50 border border-white/10 backdrop-blur-glass">
+                <span class="material-symbols-outlined text-[32px] text-mood-energetic">bolt</span>
+                <span class="font-bold text-on-surface">Energetic</span>
+            </button>
+            <button onclick="selectMood('melancholic', '#3f51b5', 'Melancholic')"
+                class="mood-btn glow-melancholic flex flex-col items-center justify-center gap-2 p-6 rounded-2xl bg-surface-container/50 border border-white/10 backdrop-blur-glass">
+                <span class="material-symbols-outlined text-[32px] text-mood-melancholic">water_drop</span>
+                <span class="font-bold text-on-surface">Melancholic</span>
+            </button>
+            <button onclick="selectMood('radiant', '#ffeb3b', 'Radiant')"
+                class="mood-btn glow-radiant flex flex-col items-center justify-center gap-2 p-6 rounded-2xl bg-surface-container/50 border border-white/10 backdrop-blur-glass">
+                <span class="material-symbols-outlined text-[32px] text-mood-radiant">wb_sunny</span>
+                <span class="font-bold text-on-surface">Radiant</span>
+            </button>
+        </div>
+
+        <button id="skip-btn" onclick="showManualSelection()"
+            class="mt-8 text-on-surface-variant hover:text-white transition-colors text-sm underline opacity-70 hover:opacity-100">
+            Or select mood manually
+        </button>
+
+    </main>
+
+    <script>
+        let scanInterval;
+        let progress = 0;
+
+        // Auto-start scan simulation or skip to manual
+        window.onload = () => {
+            const autoDetectEnabled = localStorage.getItem('pref_autodetect') === 'true';
+
+            if (!autoDetectEnabled) {
+                // Instantly skip the scanner and show manual selection
+                showManualSelection(true);
+                return;
+            }
+
+            const progressEl = document.getElementById('scan-progress');
+
+            scanInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 5) + 1;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(scanInterval);
+                    progressEl.innerText = `ANALYSIS COMPLETE`;
+                    progressEl.classList.add('text-primary');
+
+                    setTimeout(() => {
+                        const autoDetectEnabled = localStorage.getItem('pref_autodetect') === 'true';
+                        if (autoDetectEnabled) {
+                            // Automatically select a random mood
+                            const moods = [
+                                { key: 'calm', hex: '#4edea3', name: 'Calm' },
+                                { key: 'energetic', hex: '#ff5722', name: 'Energetic' },
+                                { key: 'melancholic', hex: '#3f51b5', name: 'Melancholic' },
+                                { key: 'radiant', hex: '#ffeb3b', name: 'Radiant' }
+                            ];
+                            const randomMood = moods[Math.floor(Math.random() * moods.length)];
+                            selectMood(randomMood.key, randomMood.hex, randomMood.name);
+                        } else {
+                            showManualSelection();
+                        }
+                    }, 1000);
+                } else {
+                    progressEl.innerText = `ANALYZING ${progress}%`;
+                }
+            }, 150);
+        };
+
+        function showManualSelection(instant = false) {
+            clearInterval(scanInterval);
+
+            const scanner = document.getElementById('scanner-area');
+            const skipBtn = document.getElementById('skip-btn');
+            const manual = document.getElementById('manual-selection');
+            const title = document.getElementById('title-text');
+            const subtitle = document.getElementById('subtitle-text');
+
+            if (instant) {
+                scanner.style.display = 'none';
+                skipBtn.style.display = 'none';
+                manual.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-8', 'absolute');
+                manual.classList.add('opacity-100', 'translate-y-0');
+                title.innerText = "How are you feeling?";
+                subtitle.innerText = "Select the mood that best resonates with your current state.";
+            } else {
+                // Hide scanner with animation
+                scanner.classList.add('opacity-0', 'scale-90', 'pointer-events-none', 'transition-all', 'duration-500');
+                skipBtn.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    scanner.style.display = 'none';
+                    skipBtn.style.display = 'none';
+
+                    // Show manual
+                    manual.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-8', 'absolute');
+                    manual.classList.add('opacity-100', 'translate-y-0');
+
+                    title.innerText = "How are you feeling?";
+                    subtitle.innerText = "Select the mood that best resonates with your current state.";
+                }, 500);
+            }
+        }
+
+        function selectMood(moodKey, colorHex, moodName) {
+            // Visual feedback before redirecting
+            document.getElementById('bg-blob').style.backgroundColor = `${colorHex}40`; // 40 is hex for 25% opacity
+
+            // Save to localStorage
+            localStorage.setItem('userMood', moodKey);
+            localStorage.setItem('userMoodName', moodName);
+            localStorage.setItem('userMoodColor', colorHex);
+
+            // Add to history if doesn't exist
+            let history = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            history.unshift({
+                mood: moodName,
+                key: moodKey,
+                date: new Date().toISOString(),
+                color: colorHex
+            });
+            localStorage.setItem('moodHistory', JSON.stringify(history));
+
+            // Redirect to Home
+            document.getElementById('title-text').innerText = `Curating your ${moodName} sanctuary...`;
+            document.getElementById('manual-selection').classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                window.location.href = 'Home.html';
+            }, 1200);
+        }
+    </script>
+  <script id="smart-overlay-script">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Identify if we are on a Mood Page (where music plays)
+      const isMoodPage = ['Calm.html', 'Energetic.html', 'Melancholic.html', 'Radiant.html'].some(p => window.location.pathname.endsWith(p));
+      
+      if (isMoodPage && !document.getElementById('app-overlay')) {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'app-overlay';
+          iframe.style.cssText = 'display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:9999; border:none; background-color:#131315;';
+          document.body.appendChild(iframe);
+          
+          window.addEventListener('message', (e) => {
+              if (e.data === 'closeOverlay') {
+                  iframe.style.display = 'none';
+                  iframe.src = '';
+                  document.body.style.overflow = '';
+              } else if (e.data && e.data.action === 'changeMood') {
+                  window.location.href = e.data.page;
+              }
+          });
+      }
+
+      // 2. Intercept Nav Clicks
+      const navLinks = document.querySelectorAll('nav a, nav button, [onclick^="window.location"]');
+      navLinks.forEach(link => {
+          const hasClick = link.getAttribute('onclick');
+          
+          link.addEventListener('click', (e) => {
+              let href = link.getAttribute('href');
+              if (!href && hasClick) {
+                  const match = hasClick.match(/'([^']+)'/);
+                  if(match) href = match[1];
+              }
+              if (!href) return;
+              if(!href.endsWith('.html') && !href.endsWith('.php')) return;
+              
+              if (window.self !== window.top) {
+                  // WE ARE INSIDE THE OVERLAY
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (href === 'Home.html') {
+                      window.parent.postMessage('closeOverlay', '*');
+                  } else {
+                      window.location.href = href; 
+                  }
+              } else {
+                  // WE ARE THE MAIN WINDOW
+                  if (isMoodPage) {
+                      if (href === 'History.html' || href === 'Profile.html' || href === 'Settings.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.body.style.overflow = 'hidden'; 
+                          document.getElementById('app-overlay').src = href;
+                          document.getElementById('app-overlay').style.display = 'block';
+                      } else if (href === 'Home.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.getElementById('app-overlay').style.display = 'none';
+                          document.getElementById('app-overlay').src = '';
+                          document.body.style.overflow = '';
+                      }
+                  }
+              }
+          }, true);
+      });
+      
+      // 3. Special handling for History cards inside the overlay
+      if (window.self !== window.top && window.location.pathname.endsWith('History.html')) {
+          const histContainer = document.getElementById('history-list');
+          if (histContainer) {
+              histContainer.addEventListener('click', (e) => {
+                  const item = e.target.closest('[onclick^="window.location"]');
+                  if (item) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const match = item.getAttribute('onclick').match(/'([^']+)'/);
+                      if (match) {
+                          window.parent.postMessage({action: 'changeMood', page: match[1]}, '*');
+                      }
+                  }
+              }, true); 
+          }
+      }
+    });
+  </script>
+</body>
+
+</html>

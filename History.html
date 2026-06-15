@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Digital Sanctuary - Daily Mood History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#957d5a",
+                        "outline": "#909097",
+                        "tertiary": "#dec29a",
+                        "on-primary-container": "#798098",
+                        "secondary-container": "#00a572",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-tint": "#bec6e0",
+                        "inverse-surface": "#e4e2e4",
+                        "tertiary-container": "#231500",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-variant": "#353436",
+                        "surface-container": "#1f1f21",
+                        "surface": "#131315",
+                        "background": "#131315",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary": "#003824",
+                        "on-primary": "#283044",
+                        "inverse-on-surface": "#303032",
+                        "inverse-primary": "#565e74",
+                        "on-background": "#e4e2e4",
+                        "secondary": "#4edea3",
+                        "surface-bright": "#39393b",
+                        "on-secondary-container": "#00311f",
+                        "primary-container": "#0f172a",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary": "#3e2d11",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#fcdeb5",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-highest": "#353436",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-high": "#2a2a2b",
+                        "on-tertiary-fixed": "#271901"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "element-gap": "8px",
+                        "glass-blur": "24px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .backdrop-blur-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .neon-shadow-secondary {
+            box-shadow: 0 0 20px rgba(78, 222, 163, 0.3);
+        }
+
+        .neon-shadow-tertiary {
+            box-shadow: 0 0 20px rgba(222, 194, 154, 0.3);
+        }
+
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            overflow-x: hidden;
+        }
+
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(190, 198, 224, 0.2), transparent);
+        }
+    </style>
+  <style id="light-theme-style">
+    html.light-theme {
+      filter: invert(1) hue-rotate(180deg);
+      background-color: #ececea !important;
+    }
+    html.light-theme img, 
+    html.light-theme iframe, 
+    html.light-theme video {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
+  <script id="light-theme-script">
+    if (localStorage.getItem('pref_darkmode') === 'false') {
+      document.documentElement.classList.add('light-theme');
+    }
+  </script>
+</head>
+
+<body class="font-body-md text-body-md antialiased">
+    <!-- Background Atmospheric Blurs -->
+    <div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+        <div id="hist-blob-1" class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-secondary/10 blur-[120px] transition-colors duration-1000"></div>
+        <div id="hist-blob-2" class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-primary/10 blur-[120px] transition-colors duration-1000"></div>
+    </div>
+    <!-- Top App Bar -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-background/40 backdrop-blur-glass border-b border-white/5">
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">History</h1>
+        <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20 cursor-pointer hover:opacity-80 transition-opacity" onclick="window.location.href='Profile.html'">
+                <img id="header-avatar" alt="User Avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS-TPkmBwyjTzsneEDfkp9uUz_bDeHwWuO9Cd1ib0_9GuEz41fFylwmx51v2lf5yawh89kI86UMDIqgEXUQBLSO7qVFAMH3g-AwRublK1o8cETlP0BW_s_l2yC81nwZQoH9bH9bRrR-KyqibC5WgPytE2lSHuCOR9l7FHhfCtlN9zt2kAsV0dGkjyctu2EVBS1Y7Lp7uEN9YJImoKi3RwbH7ZpMbqiQM2i5W0I29mk3JXCVMSrUv8hqqGb9I1baV14Nk5nxrBGT5Y">
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="pt-24 pb-32 px-container-padding max-w-2xl mx-auto space-y-stack-gap">
+        <!-- Mood Summary Card -->
+        <section class="glass-card rounded-xl p-6 relative overflow-hidden transition-colors duration-1000" id="summary-card">
+            <div id="summary-glow" class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/20 blur-[40px] rounded-full transition-colors duration-1000"></div>
+            <div class="relative z-10">
+                <h2 class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/70 mb-2">Month
+                    Summary</h2>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-title-md text-title-md text-on-surface mb-1">Primarily <span
+                                class="text-secondary transition-colors duration-500" id="summary-mood-text">Radiant</span></p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Your emotional landscape has been
+                            consistently recorded this month.</p>
+                    </div>
+                    <div id="summary-icon-container"
+                        class="flex items-center justify-center w-16 h-16 rounded-full bg-secondary-container/20 border border-secondary/30 transition-shadow duration-500 neon-shadow-secondary">
+                        <span id="summary-icon" class="material-symbols-outlined text-[32px] text-secondary transition-colors duration-500"
+                            style="font-variation-settings: 'FILL' 1;">psychology</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Timeline Section -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h3 class="font-title-md text-title-md">This Week</h3>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">May 12 - May 18</span>
+            </div>
+            <!-- Vertical Timeline -->
+            <div class="relative pl-8 space-y-10" id="history-timeline">
+                <!-- Timeline Line -->
+                <div class="absolute left-[15px] top-4 bottom-4 timeline-line"></div>
+                <!-- Dynamic Content injected here -->
+            </div>
+        </section>
+    </main>
+    <!-- Bottom Navigation Bar (Shell from JSON) -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-padding pb-6 pt-2 bg-surface/60 backdrop-blur-glass border-t border-white/10 shadow-[0_-4px_24px_rgba(78,222,163,0.15)] rounded-t-xl">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Home.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container/40 text-secondary rounded-full p-2 scale-110 transition-transform"
+            href="History.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+            <span class="font-label-sm text-label-sm">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-sm text-label-sm">Settings</span>
+        </a>
+    </nav>
+    <script>
+        // Micro-interactions for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple scroll parallax for background blurs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const blurs = document.querySelectorAll('.fixed.inset-0 > div');
+            blurs[0].style.transform = `translateY(${scrolled * 0.1}px) rotate(${scrolled * 0.05}deg)`;
+            blurs[1].style.transform = `translateY(${scrolled * -0.1}px) rotate(${scrolled * -0.05}deg)`;
+        });
+
+        // Load dynamic mood for today and render full history
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (user && user.avatar) {
+                const avatarImg = document.getElementById('header-avatar');
+                if(avatarImg) avatarImg.src = user.avatar;
+            }
+
+            const historyData = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            const container = document.getElementById('history-timeline');
+            if(!container) return;
+
+            // Clear existing except timeline
+            container.innerHTML = '<div class="absolute left-[15px] top-4 bottom-4 timeline-line"></div>';
+
+            const moodIcons = {
+                'Calm': 'water',
+                'Energetic': 'bolt',
+                'Melancholic': 'water_drop',
+                'Radiant': 'wb_sunny'
+            };
+            
+            const moodImages = {
+                'Calm': 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5zoVYQxkrLz7Zb5gswEUI_xqW3BlE68L28yl_6cKkab75iWWMq-BZOOVBMjoya82_xkyqi9RzXLxNAtOYhV7XgPk4YMEGPp4hXaVGoBZBKXDbbfNKbTF-Cpo4THPByYntEGeEvqP1CJLjbS-UNeLET2UcpbwWxaQdtOpp_WaNbRiyZFdWEJS4xVVeiRI-nli9W-M-qmDxQ11P32d-QPHah1SpsW73XZiTRTIhP3xRjGhXsCBEupVeEDx7VUEAo1QAUKh5_XmREZo',
+                'Energetic': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBpe3oueKhSCnuOYEIwKBEj1En6_ej4N1unYcyMcwLCBA6nZwd2qmWVnQ0flW6pYEGOfj3Z-5yihaGvzoHB5xCcWyXxXtyHHUJcM8FvlfPlF-THZlv4rPlyi7S-vLMFsXYF-uhyiqfa7Piu7bYXq5r-C2Hpbv0LNUJas3H3ZfNhwn-mr1HBYtDeBrJ_xIbSSjcNoVX7bEUC2cwEkh8HtPGZhoPsQ1Qxt2W63rBnpbFL03uI_RRSSCU26VlWCh2LKgUZrtfDcwMiVVg',
+                'Melancholic': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDKgk5vR6yoL4CciB4R-PreYloXkZsQuu5r1CcpS34dQiOeB9dzj_s04giar93zrKXTSXZiFMyVPH7IuE5GxhP89a8UwJS1ZrZHY2y6PhiPIM-PCK6OJWOK4Ch7QVzhIcpwErZpnK1FVUrI0KY2AIZJrYDNnIf5mbQ_9sOETMfzq8v72VtVeLd3KBc6JoX9rz1Nc-hkYMef_BMCUluKrp8ebtJfsju-y6sQV72h95riuZK30djo33M0gA8vhcPxwmuWfHTWjzZtHVE',
+                'Radiant': 'https://lh3.googleusercontent.com/aida-public/AB6AXuC6Jt89lNMS_pFaRiQYjAC4JYpkXxMx-nx5wE9xINH9dcHswHPNVpc6oVd4ILBOEhY_uILm61qGJVbEbHZsirLdV5aDIXhGN_WylMBnM-cZT3A5-Nzlf_GQE5bzORoMGB_td2DH9tTJkBOyy80pb_Q_Gg1oJZmCWwcpo21bfZbHDZFrCDfW_nQDA99i294njhBK38rb_bFMk0VcfsvwxarCajzRp5dNH69LpuA27pzeFslLOJVDc4zRSn6yflbqEYi1ZpRw6-qoJO4'
+            };
+
+            const moodTitles = {
+                'Calm': 'Weightless Atmosphere',
+                'Energetic': 'Pulse of the City',
+                'Melancholic': 'Midnight Rain',
+                'Radiant': 'Morning Dew'
+            };
+
+            const moodSubtitles = {
+                'Calm': 'Ethereal Echoes',
+                'Energetic': 'Neon Drifters',
+                'Melancholic': 'Solace Quartet',
+                'Radiant': "Nature's Whisper"
+            };
+
+            if (historyData.length === 0) {
+                container.innerHTML += '<p class="text-on-surface-variant text-center py-10">Belum ada riwayat mood. Silakan scan mood Anda di halaman Home.</p>';
+                return;
+            }
+
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+
+            historyData.forEach((item, index) => {
+                if(!item.date || !item.mood) return;
+                const itemDate = new Date(item.date);
+                const isToday = itemDate.toDateString() === today.toDateString();
+                const isYesterday = itemDate.toDateString() === yesterday.toDateString();
+                
+                let dateLabel = '';
+                if (isToday) dateLabel = 'TODAY';
+                else if (isYesterday) dateLabel = 'YESTERDAY';
+                else {
+                    const days = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+                    dateLabel = days[itemDate.getDay()];
+                }
+
+                const icon = moodIcons[item.mood] || 'psychology';
+                const imageSrc = moodImages[item.mood] || moodImages['Calm'];
+                const title = moodTitles[item.mood] || 'Unknown';
+                const subtitle = moodSubtitles[item.mood] || 'Unknown';
+                const opacityClass = index > 2 ? 'opacity-70' : '';
+
+                const html = `
+                <div class="relative flex flex-col gap-3 group ${opacityClass}">
+                    <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full border-4 border-surface z-10 transition-transform group-hover:scale-125" style="background-color: ${item.color}"></div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-label-sm text-label-sm font-bold" style="color: ${item.color}">${dateLabel}</p>
+                            <p class="font-title-md text-title-md">${item.mood}</p>
+                        </div>
+                        <span class="material-symbols-outlined" style="color: ${item.color}; font-variation-settings: 'FILL' 1;">${icon}</span>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 flex items-center gap-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg cursor-pointer border-l-4" 
+                         style="border-left-color: ${item.color}; background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, ${item.color}15 100%);"
+                         onclick="window.location.href='${item.mood}.html'">
+                        <div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-md">
+                            <img class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="${imageSrc}">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-label-sm text-label-sm text-on-surface truncate group-hover:text-white transition-colors" style="text-shadow: 0 2px 10px ${item.color}40;">${title}</p>
+                            <p class="text-[12px] text-on-surface-variant truncate">${subtitle}</p>
+                        </div>
+                        <span class="material-symbols-outlined transition-transform group-hover:scale-110" style="color: ${item.color}">play_circle</span>
+                    </div>
+                </div>
+                `;
+                container.innerHTML += html;
+            });
+            
+            // Also update the month summary card
+            const moodCounts = {};
+            historyData.forEach(h => {
+                if(h.mood) moodCounts[h.mood] = (moodCounts[h.mood] || 0) + 1;
+            });
+            let mostlyMood = 'Calm';
+            let maxCount = 0;
+            for(const [m, c] of Object.entries(moodCounts)) {
+                if(c > maxCount) {
+                    maxCount = c;
+                    mostlyMood = m;
+                }
+            }
+            const mmEntry = historyData.find(h => h.mood === mostlyMood);
+            if(mmEntry) {
+                document.getElementById('summary-mood-text').innerText = mostlyMood;
+                document.getElementById('summary-mood-text').style.color = mmEntry.color;
+                document.getElementById('summary-icon').style.color = mmEntry.color;
+                document.getElementById('summary-icon-container').style.boxShadow = `0 0 30px ${mmEntry.color}50`;
+                document.getElementById('summary-icon-container').style.borderColor = `${mmEntry.color}60`;
+                document.getElementById('summary-icon').innerText = moodIcons[mostlyMood] || 'psychology';
+                
+                // Change background ambient color
+                document.getElementById('hist-blob-1').style.backgroundColor = `${mmEntry.color}30`;
+                document.getElementById('hist-blob-2').style.backgroundColor = `${mmEntry.color}15`;
+                
+                // Tint the month summary card
+                const summaryCard = document.getElementById('summary-card');
+                summaryCard.style.background = `linear-gradient(145deg, rgba(255,255,255,0.08) 0%, ${mmEntry.color}15 100%)`;
+                summaryCard.style.borderColor = `${mmEntry.color}40`;
+                
+                document.getElementById('summary-glow').style.backgroundColor = `${mmEntry.color}40`;
+            }
+        });
+    </script>
+  <script id="smart-overlay-script">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Identify if we are on a Mood Page (where music plays)
+      const isMoodPage = ['Calm.html', 'Energetic.html', 'Melancholic.html', 'Radiant.html'].some(p => window.location.pathname.endsWith(p));
+      
+      if (isMoodPage && !document.getElementById('app-overlay')) {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'app-overlay';
+          iframe.style.cssText = 'display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:9999; border:none; background-color:#131315;';
+          document.body.appendChild(iframe);
+          
+          window.addEventListener('message', (e) => {
+              if (e.data === 'closeOverlay') {
+                  iframe.style.display = 'none';
+                  iframe.src = '';
+                  document.body.style.overflow = '';
+              } else if (e.data && e.data.action === 'changeMood') {
+                  window.location.href = e.data.page;
+              }
+          });
+      }
+
+      // 2. Intercept Nav Clicks
+      const navLinks = document.querySelectorAll('nav a, nav button, [onclick^="window.location"]');
+      navLinks.forEach(link => {
+          const hasClick = link.getAttribute('onclick');
+          
+          link.addEventListener('click', (e) => {
+              let href = link.getAttribute('href');
+              if (!href && hasClick) {
+                  const match = hasClick.match(/'([^']+)'/);
+                  if(match) href = match[1];
+              }
+              if (!href) return;
+              if(!href.endsWith('.html') && !href.endsWith('.php')) return;
+              
+              if (window.self !== window.top) {
+                  // WE ARE INSIDE THE OVERLAY
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (href === 'Home.html') {
+                      window.parent.postMessage('closeOverlay', '*');
+                  } else {
+                      window.location.href = href; 
+                  }
+              } else {
+                  // WE ARE THE MAIN WINDOW
+                  if (isMoodPage) {
+                      if (href === 'History.html' || href === 'Profile.html' || href === 'Settings.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.body.style.overflow = 'hidden'; 
+                          document.getElementById('app-overlay').src = href;
+                          document.getElementById('app-overlay').style.display = 'block';
+                      } else if (href === 'Home.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.getElementById('app-overlay').style.display = 'none';
+                          document.getElementById('app-overlay').src = '';
+                          document.body.style.overflow = '';
+                      }
+                  }
+              }
+          }, true);
+      });
+      
+      // 3. Special handling for History cards inside the overlay
+      if (window.self !== window.top && window.location.pathname.endsWith('History.html')) {
+          const histContainer = document.getElementById('history-list');
+          if (histContainer) {
+              histContainer.addEventListener('click', (e) => {
+                  const item = e.target.closest('[onclick^="window.location"]');
+                  if (item) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const match = item.getAttribute('onclick').match(/'([^']+)'/);
+                      if (match) {
+                          window.parent.postMessage({action: 'changeMood', page: match[1]}, '*');
+                      }
+                  }
+              }, true); 
+          }
+      }
+    });
+  </script>
+</body>
+
+</html>

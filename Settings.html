@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Settings - Digital Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .backdrop-blur-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-ring 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        body {
+            background-color: #131315;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #4edea3;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#957d5a",
+                        "outline": "#909097",
+                        "tertiary": "#dec29a",
+                        "on-primary-container": "#798098",
+                        "secondary-container": "#00a572",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-tint": "#bec6e0",
+                        "inverse-surface": "#e4e2e4",
+                        "tertiary-container": "#231500",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-variant": "#353436",
+                        "surface-container": "#1f1f21",
+                        "surface": "#131315",
+                        "background": "#131315",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "outline-variant": "#45464d",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary": "#003824",
+                        "on-primary": "#283044",
+                        "inverse-on-surface": "#303032",
+                        "inverse-primary": "#565e74",
+                        "on-background": "#e4e2e4",
+                        "secondary": "#4edea3",
+                        "surface-bright": "#39393b",
+                        "on-secondary-container": "#00311f",
+                        "primary-container": "#0f172a",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary": "#3e2d11",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#fcdeb5",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container-highest": "#353436",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-surface-variant": "#c6c6cd",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-high": "#2a2a2b",
+                        "on-tertiary-fixed": "#271901"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "element-gap": "8px",
+                        "glass-blur": "24px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+  <style id="light-theme-style">
+    html.light-theme {
+      filter: invert(1) hue-rotate(180deg);
+      background-color: #ececea !important;
+    }
+    html.light-theme img, 
+    html.light-theme iframe, 
+    html.light-theme video {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
+  <script id="light-theme-script">
+    if (localStorage.getItem('pref_darkmode') === 'false') {
+      document.documentElement.classList.add('light-theme');
+    }
+  </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+    <!-- Ambient Background Blur -->
+    <div class="fixed inset-0 pointer-events-none -z-10">
+        <div
+            class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] animate-pulse-slow"
+            style="animation-delay: -2s"></div>
+    </div>
+
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-background/40 backdrop-blur-glass border-b border-white/5">
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary" data-i18n="title_settings">Settings</h1>
+        <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+                <img id="header-avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM9obW-BlD9NU5dImqOOcQ52sHcJNM70sEWoPjMAeXfmCAgmRkUuEpJNHHdyKh-HNlk6R1wmILx50r7uNYnn1yfsIVj5meP1mE8QWQN29k_NDd2GNQPlZe-dfhpcX-zgbk3QUX64DVhkjcUVbEHhl6kLBX7h4tLHj96bPr2fuv17Xha1AxKR7T8uzImyzJtT0Ik85yby2nR0eGsnvo4G5miEnEqFmq5GC-_GBSzluYvpeksehlhbq2Yj3fX7_3bAChIcVVyCABJjU">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mt-20 pb-32 px-container-padding max-w-lg mx-auto w-full space-y-6">
+
+        <!-- Account Section -->
+        <section class="space-y-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pl-2" data-i18n="sec_account">Account</h3>
+
+            <!-- User Info Card -->
+            <div class="glass-card rounded-xl p-4 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border border-secondary/30 overflow-hidden">
+                    <img id="settings-avatar" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM9obW-BlD9NU5dImqOOcQ52sHcJNM70sEWoPjMAeXfmCAgmRkUuEpJNHHdyKh-HNlk6R1wmILx50r7uNYnn1yfsIVj5meP1mE8QWQN29k_NDd2GNQPlZe-dfhpcX-zgbk3QUX64DVhkjcUVbEHhl6kLBX7h4tLHj96bPr2fuv17Xha1AxKR7T8uzImyzJtT0Ik85yby2nR0eGsnvo4G5miEnEqFmq5GC-_GBSzluYvpeksehlhbq2Yj3fX7_3bAChIcVVyCABJjU">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p id="settings-name" class="font-title-md text-on-surface truncate">User</p>
+                    <p id="settings-email" class="text-label-sm text-on-surface-variant truncate">user@email.com</p>
+                </div>
+                <a href="Profile.html" class="text-secondary hover:text-secondary-fixed transition-colors">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Preferences Section -->
+        <section class="space-y-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pl-2" data-i18n="sec_pref">Preferences
+            </h3>
+
+            <div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+                <!-- Notifications Toggle -->
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary">notifications</span>
+                        <span class="font-body-md text-on-surface" data-i18n="txt_notif">Notifications</span>
+                    </div>
+                    <div class="toggle-switch" id="toggle-notifications" onclick="togglePref('notifications')"></div>
+                </div>
+                <!-- Auto Detect Mood -->
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary">psychology</span>
+                        <span class="font-body-md text-on-surface" data-i18n="txt_auto">Auto Detect Mood</span>
+                    </div>
+                    <div class="toggle-switch" id="toggle-autodetect" onclick="togglePref('autodetect')"></div>
+                </div>
+                <!-- Dark Mode -->
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary">dark_mode</span>
+                        <span class="font-body-md text-on-surface" data-i18n="txt_dark">Dark Mode</span>
+                    </div>
+                    <div class="toggle-switch" id="toggle-darkmode" onclick="togglePref('darkmode')"></div>
+                </div>
+                <!-- Language -->
+                <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-colors" onclick="toggleLanguage()">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary">language</span>
+                        <span class="font-body-md text-on-surface" data-i18n="lang_title">Language</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-label-sm text-on-surface-variant" id="current-lang-text">English</span>
+                        <span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Source Section -->
+        <section class="space-y-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pl-2" data-i18n="sec_music">Music Source
+            </h3>
+
+            <div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+                <!-- Spotify Connected -->
+                <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-colors" onclick="toggleSpotify()">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-[#1DB954]/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-[#1DB954]" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.5 17.3c-.2.3-.5.4-.8.2-2.7-1.7-6.2-2.1-10.2-1.2-.3.1-.7-.1-.8-.4-.1-.3.1-.7.4-.8 4.4-1 8.3-.5 11.3 1.4.3.2.4.6.1.8zm1.5-3.3c-.3.4-.8.5-1.2.3-3.1-1.9-7.8-2.5-11.5-1.4-.4.1-.9-.1-1-.6s.1-.9.6-1c4.2-1.3 9.4-.6 13 1.6.4.2.5.7.1 1.1zm.1-3.4C15.2 8.3 8.8 8.1 5.1 9.2c-.6.2-1.2-.2-1.4-.7-.2-.6.2-1.2.7-1.4 4.3-1.3 11.4-1.1 16.1 1.7.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-body-md text-on-surface block">Spotify</span>
+                            <span id="spotify-settings-status" class="text-[10px] text-secondary" data-i18n="txt_conn">Connected</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Management Section -->
+        <section class="space-y-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pl-2" data-i18n="sec_data">Data &
+                Storage</h3>
+
+            <div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+                <!-- Clear Mood History -->
+                <button onclick="clearMoodHistory()"
+                    class="w-full px-5 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary">delete_sweep</span>
+                        <span class="font-body-md text-on-surface" data-i18n="txt_clear">Clear Mood History</span>
+                    </div>
+                    <span id="history-count" class="text-label-sm text-on-surface-variant">0 entries</span>
+                </button>
+                <!-- Clear All Data -->
+                <button onclick="clearAllData()"
+                    class="w-full px-5 py-4 flex items-center gap-4 text-error hover:bg-error/5 transition-colors">
+                    <span class="material-symbols-outlined">warning</span>
+                    <span class="font-body-md" data-i18n="txt_reset">Reset All Data</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="space-y-3">
+            <h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest pl-2" data-i18n="sec_about">About</h3>
+
+            <div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <span class="font-body-md text-on-surface">Version</span>
+                    <span class="text-label-sm text-on-surface-variant">v2.5.0</span>
+                </div>
+                <div class="px-5 py-4 flex items-center justify-between">
+                    <span class="font-body-md text-on-surface">Developer</span>
+                    <span class="text-label-sm text-on-surface-variant">Digital Sanctuary</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logout Button -->
+        <button onclick="handleLogout()"
+            class="w-full bg-error-container/10 border border-error/20 rounded-xl px-5 py-4 flex items-center gap-4 text-error hover:bg-error-container/20 active:scale-98 transition-all">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-body-md" data-i18n="txt_logout">Logout</span>
+        </button>
+
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-padding pb-6 pt-2 bg-surface/60 backdrop-blur-glass border-t border-white/10 shadow-[0_-4px_24px_rgba(78,222,163,0.15)] rounded-t-xl">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Home.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="History.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-sm text-label-sm">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container/40 text-secondary rounded-full p-2 scale-110 transition-transform active:scale-95 duration-200"
+            href="Settings.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+            <span class="font-label-sm text-label-sm">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
+        <div class="relative w-full max-w-[360px] glass-card backdrop-blur-glass rounded-2xl p-6 shadow-2xl transform scale-95 transition-transform duration-300"
+            id="confirm-modal-card">
+            <div class="text-center space-y-4">
+                <span class="material-symbols-outlined text-[48px] text-error">warning</span>
+                <h3 id="confirm-title" class="font-title-md text-title-md text-on-surface">Konfirmasi</h3>
+                <p id="confirm-message" class="text-on-surface-variant text-sm">Apakah kamu yakin?</p>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeConfirmModal()"
+                    class="flex-1 h-11 border border-white/10 text-on-surface rounded-xl font-label-sm hover:bg-white/5 transition-colors">Batal</button>
+                <button id="confirm-action-btn"
+                    class="flex-1 h-11 bg-error text-on-error rounded-xl font-label-sm font-bold hover:bg-error/80 transition-colors">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Load user data ---
+        function loadSettings() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (user) {
+                document.getElementById('settings-name').innerText = user.name || 'User';
+                document.getElementById('settings-email').innerText = user.email || '';
+                if (user.avatar) {
+                    document.getElementById('settings-avatar').src = user.avatar;
+                    document.getElementById('header-avatar').src = user.avatar;
+                }
+            }
+
+            // History count
+            const history = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            document.getElementById('history-count').innerText = `${history.length} entries`;
+
+            // Load Preferences
+            loadPreferences();
+            
+            // Apply language
+            applyLanguage(localStorage.getItem('pref_lang') || 'en');
+
+            // Apply Spotify state
+            updateSpotifyUI();
+        }
+
+        // --- Preferences Logic ---
+        function loadPreferences() {
+            // Default settings
+            if (localStorage.getItem('pref_darkmode') === null) localStorage.setItem('pref_darkmode', 'true');
+            if (localStorage.getItem('pref_notifications') === null) localStorage.setItem('pref_notifications', 'true');
+            if (localStorage.getItem('pref_autodetect') === null) localStorage.setItem('pref_autodetect', 'false');
+
+            ['notifications', 'autodetect', 'darkmode'].forEach(key => {
+                const isActive = localStorage.getItem(`pref_${key}`) === 'true';
+                const toggle = document.getElementById(`toggle-${key}`);
+                if (toggle) {
+                    if (isActive) toggle.classList.add('active');
+                    else toggle.classList.remove('active');
+                }
+            });
+            
+            applyDarkMode(localStorage.getItem('pref_darkmode') === 'true');
+        }
+
+        function togglePref(key) {
+            const toggle = document.getElementById(`toggle-${key}`);
+            const isActive = toggle.classList.toggle('active');
+            localStorage.setItem(`pref_${key}`, isActive.toString());
+
+            if (key === 'darkmode') {
+                applyDarkMode(isActive);
+            } else if (key === 'notifications') {
+                if (isActive) {
+                    if (Notification.permission !== 'granted') Notification.requestPermission();
+                    alert("Notifications enabled!");
+                }
+            } else if (key === 'autodetect') {
+                if (isActive) alert("Auto-Detect Mood enabled. The scanner will run automatically when opened.");
+            }
+        }
+
+        function applyDarkMode(isDark) {
+            if (!isDark) {
+                document.documentElement.classList.add('light-theme');
+            } else {
+                document.documentElement.classList.remove('light-theme');
+            }
+        }
+
+        // --- Language Logic ---
+        const dict = {
+            en: {
+                lang_title: 'Language',
+                current_lang: 'English',
+                title_settings: 'Settings',
+                sec_account: 'Account',
+                sec_pref: 'Preferences',
+                txt_notif: 'Notifications',
+                txt_auto: 'Auto Detect Mood',
+                txt_dark: 'Dark Mode',
+                sec_music: 'Music Source',
+                txt_conn: 'Connected',
+                sec_data: 'Data & Storage',
+                txt_clear: 'Clear Mood History',
+                txt_reset: 'Reset All Data',
+                sec_about: 'About',
+                txt_logout: 'Logout'
+            },
+            id: {
+                lang_title: 'Bahasa',
+                current_lang: 'Indonesia',
+                title_settings: 'Pengaturan',
+                sec_account: 'Akun',
+                sec_pref: 'Preferensi',
+                txt_notif: 'Notifikasi',
+                txt_auto: 'Deteksi Mood Otomatis',
+                txt_dark: 'Mode Gelap',
+                sec_music: 'Sumber Musik',
+                txt_conn: 'Terhubung',
+                sec_data: 'Data & Penyimpanan',
+                txt_clear: 'Hapus Riwayat Mood',
+                txt_reset: 'Reset Semua Data',
+                sec_about: 'Tentang',
+                txt_logout: 'Keluar'
+            }
+        };
+
+        function toggleLanguage() {
+            let lang = localStorage.getItem('pref_lang') || 'en';
+            lang = lang === 'en' ? 'id' : 'en';
+            localStorage.setItem('pref_lang', lang);
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            const d = dict[lang];
+            if (!d) return;
+
+            document.getElementById('current-lang-text').innerText = d.current_lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (d[key]) {
+                    el.innerText = d[key];
+                }
+            });
+            updateSpotifyUI(); // to re-apply translation if disconnected
+        }
+
+        // --- Spotify Logic ---
+        function toggleSpotify() {
+            let isConnected = localStorage.getItem('spotify_connected') !== 'false';
+            
+            if (!isConnected) {
+                // Simulate OAuth flow
+                alert('Redirecting to Spotify for authorization...');
+                setTimeout(() => {
+                    localStorage.setItem('spotify_connected', 'true');
+                    updateSpotifyUI();
+                    alert('Successfully linked Spotify account!');
+                }, 1000);
+            } else {
+                if(confirm('Are you sure you want to disconnect your Spotify account?')) {
+                    localStorage.setItem('spotify_connected', 'false');
+                    updateSpotifyUI();
+                }
+            }
+        }
+
+        function updateSpotifyUI() {
+            let isConnected = localStorage.getItem('spotify_connected') !== 'false'; // default true
+            const spotifyStatus = document.getElementById('spotify-settings-status');
+            
+            if (spotifyStatus) {
+                if (isConnected) {
+                    const lang = localStorage.getItem('pref_lang') || 'en';
+                    spotifyStatus.innerText = dict[lang] ? dict[lang].txt_conn : "Connected";
+                    spotifyStatus.className = "text-[10px] text-secondary";
+                } else {
+                    const lang = localStorage.getItem('pref_lang') || 'en';
+                    spotifyStatus.innerText = lang === 'en' ? "Connect Account" : "Hubungkan Akun";
+                    spotifyStatus.className = "text-[10px] text-on-surface-variant opacity-70";
+                }
+            }
+        }
+
+        // --- Clear Mood History ---
+        function clearMoodHistory() {
+            showConfirmModal(
+                'Hapus Riwayat Mood',
+                'Semua riwayat mood harian akan dihapus. Tindakan ini tidak bisa dibatalkan.',
+                () => {
+                    localStorage.removeItem('moodHistory');
+                    document.getElementById('history-count').innerText = '0 entries';
+                    closeConfirmModal();
+                }
+            );
+        }
+
+        // --- Clear All Data ---
+        function clearAllData() {
+            showConfirmModal(
+                'Reset Semua Data',
+                'Semua data termasuk akun, riwayat mood, dan preferensi akan dihapus. Kamu akan kembali ke halaman login.',
+                () => {
+                    localStorage.clear();
+                    window.location.href = 'index.html';
+                }
+            );
+        }
+
+        // --- Logout ---
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // --- Confirm Modal ---
+        let pendingAction = null;
+
+        function showConfirmModal(title, message, action) {
+            const modal = document.getElementById('confirm-modal');
+            const card = document.getElementById('confirm-modal-card');
+
+            document.getElementById('confirm-title').innerText = title;
+            document.getElementById('confirm-message').innerText = message;
+            pendingAction = action;
+
+            document.getElementById('confirm-action-btn').onclick = () => {
+                if (pendingAction) pendingAction();
+            };
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            const card = document.getElementById('confirm-modal-card');
+
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            pendingAction = null;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSettings);
+    </script>
+
+  <script id="smart-overlay-script">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Identify if we are on a Mood Page (where music plays)
+      const isMoodPage = ['Calm.html', 'Energetic.html', 'Melancholic.html', 'Radiant.html'].some(p => window.location.pathname.endsWith(p));
+      
+      if (isMoodPage && !document.getElementById('app-overlay')) {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'app-overlay';
+          iframe.style.cssText = 'display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:9999; border:none; background-color:#131315;';
+          document.body.appendChild(iframe);
+          
+          window.addEventListener('message', (e) => {
+              if (e.data === 'closeOverlay') {
+                  iframe.style.display = 'none';
+                  iframe.src = '';
+                  document.body.style.overflow = '';
+              } else if (e.data && e.data.action === 'changeMood') {
+                  window.location.href = e.data.page;
+              }
+          });
+      }
+
+      // 2. Intercept Nav Clicks
+      const navLinks = document.querySelectorAll('nav a, nav button, [onclick^="window.location"]');
+      navLinks.forEach(link => {
+          const hasClick = link.getAttribute('onclick');
+          
+          link.addEventListener('click', (e) => {
+              let href = link.getAttribute('href');
+              if (!href && hasClick) {
+                  const match = hasClick.match(/'([^']+)'/);
+                  if(match) href = match[1];
+              }
+              if (!href) return;
+              if(!href.endsWith('.html') && !href.endsWith('.php')) return;
+              
+              if (window.self !== window.top) {
+                  // WE ARE INSIDE THE OVERLAY
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (href === 'Home.html') {
+                      window.parent.postMessage('closeOverlay', '*');
+                  } else {
+                      window.location.href = href; 
+                  }
+              } else {
+                  // WE ARE THE MAIN WINDOW
+                  if (isMoodPage) {
+                      if (href === 'History.html' || href === 'Profile.html' || href === 'Settings.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.body.style.overflow = 'hidden'; 
+                          document.getElementById('app-overlay').src = href;
+                          document.getElementById('app-overlay').style.display = 'block';
+                      } else if (href === 'Home.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.getElementById('app-overlay').style.display = 'none';
+                          document.getElementById('app-overlay').src = '';
+                          document.body.style.overflow = '';
+                      }
+                  }
+              }
+          }, true);
+      });
+      
+      // 3. Special handling for History cards inside the overlay
+      if (window.self !== window.top && window.location.pathname.endsWith('History.html')) {
+          const histContainer = document.getElementById('history-list');
+          if (histContainer) {
+              histContainer.addEventListener('click', (e) => {
+                  const item = e.target.closest('[onclick^="window.location"]');
+                  if (item) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const match = item.getAttribute('onclick').match(/'([^']+)'/);
+                      if (match) {
+                          window.parent.postMessage({action: 'changeMood', page: match[1]}, '*');
+                      }
+                  }
+              }, true); 
+          }
+      }
+    });
+  </script>
+</body>
+
+</html>

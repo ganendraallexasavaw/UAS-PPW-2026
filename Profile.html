@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html class="dark" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Profile - Digital Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-container": "#231500",
+                        "on-background": "#e4e2e4",
+                        "outline-variant": "#45464d",
+                        "inverse-primary": "#565e74",
+                        "outline": "#909097",
+                        "background": "#131315",
+                        "on-tertiary": "#3e2d11",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-dim": "#131315",
+                        "on-tertiary-container": "#957d5a",
+                        "surface-variant": "#353436",
+                        "secondary": "#4edea3",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container": "#1f1f21",
+                        "inverse-surface": "#e4e2e4",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container-highest": "#353436",
+                        "on-surface-variant": "#c6c6cd",
+                        "inverse-on-surface": "#303032",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-tint": "#bec6e0",
+                        "on-primary-container": "#798098",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "surface-bright": "#39393b",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#dec29a",
+                        "secondary-container": "#00a572",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2b",
+                        "primary": "#bec6e0",
+                        "on-tertiary-fixed": "#271901",
+                        "on-primary": "#283044",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1b1b1d",
+                        "primary-container": "#0f172a",
+                        "on-primary-fixed": "#131b2e",
+                        "on-surface": "#e4e2e4",
+                        "surface": "#131315",
+                        "on-secondary-container": "#00311f",
+                        "on-secondary": "#003824"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "glass-blur": "24px",
+                        "container-padding": "24px",
+                        "stack-gap": "16px",
+                        "element-gap": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-sm": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            overflow-x: hidden;
+        }
+
+        .backdrop-blur-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .neon-glow-secondary {
+            box-shadow: 0 0 20px rgba(78, 222, 163, 0.3);
+        }
+
+        .mood-bar {
+            transition: height 1s ease-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-20px, 20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .bg-ambient-blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.25;
+            animation: float 15s infinite ease-in-out;
+        }
+    </style>
+  <style id="light-theme-style">
+    html.light-theme {
+      filter: invert(1) hue-rotate(180deg);
+      background-color: #ececea !important;
+    }
+    html.light-theme img, 
+    html.light-theme iframe, 
+    html.light-theme video {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
+  <script id="light-theme-script">
+    if (localStorage.getItem('pref_darkmode') === 'false') {
+      document.documentElement.classList.add('light-theme');
+    }
+  </script>
+</head>
+
+<body class="font-body-md text-body-md min-h-screen pb-32">
+    <!-- Ambient Background Decorations -->
+    <div class="bg-ambient-blob bg-secondary-container top-[-100px] left-[-100px]"></div>
+    <div class="bg-ambient-blob bg-tertiary right-[-150px] top-[20%] animation-delay-2000" style="animation-delay: 2s;">
+    </div>
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-background/40 backdrop-blur-glass border-b border-white/5">
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Profile</h1>
+        <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+                <img id="header-avatar" alt="User Profile" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVN201nM4KaqKXQJ28bIV4wE99W4PNr-NhXpxhsvm4j1sXxs173QrZ79evZaXexrJCyEqGIM-8-TsN-fr10tHAItlabL86Ma3MpRg3GQjSyC3vF5Le6_2NaGQwc-D37U0Ejrgz750xjL5-9zeS8fEtksqsxofABdew3o4R88Sla1cInB0As7HAwEaj8vs0yQ2ePNfqHI0vgSpuFS1J2KuUmFbGf_CpEAEpWcA_9vIu3_TXChtWWRhR88CrD2-ehPofQ6Sdwijm0VE">
+            </div>
+        </div>
+    </header>
+    <main class="mt-20 px-container-padding space-y-stack-gap">
+        <!-- User Profile Hero -->
+        <section class="flex flex-col items-center py-6">
+            <div class="relative mb-4">
+                <div class="w-28 h-28 rounded-full border-2 border-secondary p-1 neon-glow-secondary">
+                    <img id="profile-avatar" alt="User Avatar"
+                        class="w-full h-full rounded-full bg-surface-container shadow-inner object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM9obW-BlD9NU5dImqOOcQ52sHcJNM70sEWoPjMAeXfmCAgmRkUuEpJNHHdyKh-HNlk6R1wmILx50r7uNYnn1yfsIVj5meP1mE8QWQN29k_NDd2GNQPlZe-dfhpcX-zgbk3QUX64DVhkjcUVbEHhl6kLBX7h4tLHj96bPr2fuv17Xha1AxKR7T8uzImyzJtT0Ik85yby2nR0eGsnvo4G5miEnEqFmq5GC-_GBSzluYvpeksehlhbq2Yj3fX7_3bAChIcVVyCABJjU">
+                </div>
+                <!-- Camera icon overlay for changing photo -->
+                <button onclick="document.getElementById('avatar-upload').click()"
+                    class="absolute bottom-0 right-0 w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg border-2 border-surface hover:scale-110 active:scale-95 transition-transform cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                </button>
+                <input type="file" id="avatar-upload" accept="image/*" class="hidden"
+                    onchange="handleAvatarUpload(event)">
+            </div>
+            <h2 id="profile-name" class="font-headline-lg text-headline-lg text-on-surface">User</h2>
+            <p id="profile-email" class="text-on-surface-variant/70 font-label-sm tracking-widest uppercase">
+                user@email.com</p>
+        </section>
+        <!-- Mood Statistics Bento Card -->
+        <div class="glass-card rounded-xl p-6 backdrop-blur-glass">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h3 class="font-title-md text-title-md text-on-surface">This Week's Vibe</h3>
+                    <p class="text-secondary font-label-sm transition-colors duration-500" id="mostly-mood-text">Mostly Joyful</p>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-4xl"
+                    style="font-variation-settings: 'FILL' 1;">mood</span>
+            </div>
+            <div class="flex items-end justify-between h-24 gap-2 mb-2" id="weekly-mood-chart">
+                <!-- Bar Chart dynamically injected here -->
+            </div>
+        </div>
+        <!-- Linked Services -->
+        <div class="space-y-3">
+            <h3 class="font-label-sm text-on-surface-variant uppercase tracking-widest pl-2">Linked Services</h3>
+            <div class="grid gap-4 grid-cols-1">
+                <div class="glass-card rounded-xl p-4 flex flex-col items-center text-center space-y-2 cursor-pointer hover:bg-white/5 transition-all active:scale-95" onclick="toggleSpotify()">
+                    <div class="w-10 h-10 rounded-full bg-[#1DB954]/20 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-[#1DB954]" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.5 17.3c-.2.3-.5.4-.8.2-2.7-1.7-6.2-2.1-10.2-1.2-.3.1-.7-.1-.8-.4-.1-.3.1-.7.4-.8 4.4-1 8.3-.5 11.3 1.4.3.2.4.6.1.8zm1.5-3.3c-.3.4-.8.5-1.2.3-3.1-1.9-7.8-2.5-11.5-1.4-.4.1-.9-.1-1-.6s.1-.9.6-1c4.2-1.3 9.4-.6 13 1.6.4.2.5.7.1 1.1zm.1-3.4C15.2 8.3 8.8 8.1 5.1 9.2c-.6.2-1.2-.2-1.4-.7-.2-.6.2-1.2.7-1.4 4.3-1.3 11.4-1.1 16.1 1.7.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <p class="font-label-sm text-on-surface">Spotify</p>
+                    <span id="spotify-status-badge" class="text-[10px] text-secondary bg-secondary/10 px-2 py-0.5 rounded-full transition-colors">Connected</span>
+                </div>
+
+            </div>
+        </div>
+        <!-- Action List -->
+        <section class="space-y-2">
+            <button onclick="openEditModal()"
+                class="w-full glass-card rounded-xl px-5 py-4 flex items-center justify-between group active:scale-98 transition-all">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary">edit</span>
+                    <span class="font-body-md text-on-surface">Edit Profile</span>
+                </div>
+                <span
+                    class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+            </button>
+            <button onclick="window.location.href='Settings.html'"
+                class="w-full glass-card rounded-xl px-5 py-4 flex items-center justify-between group active:scale-98 transition-all">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary">notifications_active</span>
+                    <span class="font-body-md text-on-surface">Notification Settings</span>
+                </div>
+                <span
+                    class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+            </button>
+            <button
+                class="w-full glass-card rounded-xl px-5 py-4 flex items-center justify-between group active:scale-98 transition-all">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary">cloud_download</span>
+                    <span class="font-body-md text-on-surface">Download Offline</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-label-sm text-on-surface-variant/50">1.2 GB</span>
+                    <span
+                        class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+                </div>
+            </button>
+            <button onclick="handleLogout()"
+                class="w-full bg-error-container/10 border border-error/20 rounded-xl px-5 py-4 flex items-center gap-4 text-error active:scale-95 transition-transform mt-4">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-body-md">Logout</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeEditModal()"></div>
+        <div class="relative w-full max-w-[400px] glass-card backdrop-blur-glass rounded-2xl p-6 shadow-2xl transform scale-95 transition-transform duration-300"
+            id="edit-modal-card">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-title-md text-title-md text-on-surface">Edit Profile</h3>
+                <button onclick="closeEditModal()"
+                    class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">close</button>
+            </div>
+
+            <!-- Avatar in modal -->
+            <div class="flex justify-center mb-6">
+                <div class="relative">
+                    <div class="w-20 h-20 rounded-full border-2 border-secondary p-0.5">
+                        <img id="modal-avatar" class="w-full h-full rounded-full object-cover bg-surface-container"
+                            src="">
+                    </div>
+                    <button onclick="document.getElementById('avatar-upload').click()"
+                        class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg text-sm hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-[14px]">photo_camera</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editable fields -->
+            <div class="space-y-4">
+                <div>
+                    <label
+                        class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Nama</label>
+                    <input id="edit-name" type="text"
+                        class="w-full h-12 bg-surface-container/50 border border-white/10 rounded-xl px-4 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-secondary transition-colors">
+                </div>
+                <div>
+                    <label
+                        class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Email</label>
+                    <input id="edit-email" type="email" disabled
+                        class="w-full h-12 bg-surface-container/30 border border-white/5 rounded-xl px-4 text-on-surface-variant/50 cursor-not-allowed">
+                </div>
+            </div>
+
+            <!-- Save/Cancel -->
+            <div class="flex gap-3 mt-6">
+                <button onclick="closeEditModal()"
+                    class="flex-1 h-11 border border-white/10 text-on-surface rounded-xl font-label-sm hover:bg-white/5 transition-colors">Batal</button>
+                <button onclick="saveProfile()"
+                    class="flex-1 h-11 bg-secondary text-on-secondary rounded-xl font-label-sm font-bold hover:bg-secondary-fixed transition-colors">Simpan</button>
+            </div>
+
+            <!-- Success Message -->
+            <div id="edit-success"
+                class="hidden text-sm text-center text-secondary bg-secondary/10 border border-secondary/20 rounded-xl px-4 py-2 mt-4">
+                Profil berhasil diperbarui!</div>
+        </div>
+    </div>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-container-padding pb-6 pt-2 bg-surface/60 backdrop-blur-glass border-t border-white/10 shadow-[0_-4px_24px_rgba(78,222,163,0.15)]">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Home.html">
+            <span class="material-symbols-outlined">psychology</span>
+            <span class="font-label-sm text-label-sm">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="History.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-sm text-label-sm">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container/40 text-secondary rounded-full p-2 scale-110 transition-transform"
+            href="Profile.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+            <span class="font-label-sm text-label-sm">Profile</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:text-secondary transition-colors"
+            href="Settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-sm text-label-sm">Settings</span>
+        </a>
+    </nav>
+    <script>
+        // --- Load User Profile from localStorage ---
+        const defaultAvatar = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBM9obW-BlD9NU5dImqOOcQ52sHcJNM70sEWoPjMAeXfmCAgmRkUuEpJNHHdyKh-HNlk6R1wmILx50r7uNYnn1yfsIVj5meP1mE8QWQN29k_NDd2GNQPlZe-dfhpcX-zgbk3QUX64DVhkjcUVbEHhl6kLBX7h4tLHj96bPr2fuv17Xha1AxKR7T8uzImyzJtT0Ik85yby2nR0eGsnvo4G5miEnEqFmq5GC-_GBSzluYvpeksehlhbq2Yj3fX7_3bAChIcVVyCABJjU';
+
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('currentUser') || 'null');
+        }
+
+        function loadProfile() {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('profile-name').innerText = user.name || 'User';
+                document.getElementById('profile-email').innerText = user.email || '';
+                if (user.avatar) {
+                    document.getElementById('profile-avatar').src = user.avatar;
+                    const headerAvatar = document.getElementById('header-avatar');
+                    if(headerAvatar) headerAvatar.src = user.avatar;
+                }
+            }
+        }
+
+        // --- Avatar Upload ---
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Max 2MB check
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran gambar maksimal 2MB!');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const base64 = e.target.result;
+
+                // Update UI immediately
+                document.getElementById('profile-avatar').src = base64;
+                const modalAvatar = document.getElementById('modal-avatar');
+                if (modalAvatar) modalAvatar.src = base64;
+
+                // Save to user data
+                const user = getCurrentUser();
+                if (user) {
+                    user.avatar = base64;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+
+                    // Sync to users list
+                    const users = JSON.parse(localStorage.getItem('moodMusic_users') || '[]');
+                    const idx = users.findIndex(u => u.email === user.email);
+                    if (idx !== -1) {
+                        users[idx].avatar = base64;
+                        localStorage.setItem('moodMusic_users', JSON.stringify(users));
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- Edit Modal ---
+        function openEditModal() {
+            const user = getCurrentUser();
+            const modal = document.getElementById('edit-modal');
+            const card = document.getElementById('edit-modal-card');
+
+            document.getElementById('edit-name').value = user ? user.name : '';
+            document.getElementById('edit-email').value = user ? user.email : '';
+            document.getElementById('modal-avatar').src = (user && user.avatar) ? user.avatar : defaultAvatar;
+            document.getElementById('edit-success').classList.add('hidden');
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            const card = document.getElementById('edit-modal-card');
+
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('edit-name').value.trim();
+            if (!newName) {
+                alert('Nama tidak boleh kosong!');
+                return;
+            }
+
+            const user = getCurrentUser();
+            if (user) {
+                user.name = newName;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+
+                // Sync to users list
+                const users = JSON.parse(localStorage.getItem('moodMusic_users') || '[]');
+                const idx = users.findIndex(u => u.email === user.email);
+                if (idx !== -1) {
+                    users[idx].name = newName;
+                    localStorage.setItem('moodMusic_users', JSON.stringify(users));
+                }
+
+                // Update UI
+                document.getElementById('profile-name').innerText = newName;
+
+                // Show success
+                document.getElementById('edit-success').classList.remove('hidden');
+                setTimeout(() => {
+                    closeEditModal();
+                }, 1000);
+            }
+        }
+
+        // --- Logout ---
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // --- Render Dynamic Weekly Chart ---
+        function renderWeeklyVibe() {
+            const history = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            const chart = document.getElementById('weekly-mood-chart');
+            const mostlyText = document.getElementById('mostly-mood-text');
+            if (!chart || !mostlyText) return;
+
+            const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            const today = new Date();
+            const weekData = [];
+
+            // Heights mapping based on mood intensity for visual variety
+            const moodHeights = {
+                'Energetic': '95%',
+                'Radiant': '80%',
+                'Calm': '50%',
+                'Melancholic': '30%'
+            };
+
+            const moodCounts = {};
+
+            // Go back 6 days + today = 7 days
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
+                
+                // Find mood for this day
+                const dayMoods = history.filter(item => {
+                    if(!item.date) return false;
+                    return item.date.startsWith(dateStr);
+                });
+                
+                let dayEntry = null;
+                if (dayMoods.length > 0) {
+                    dayEntry = dayMoods[0]; // Get the latest mood of that day
+                    const m = dayEntry.mood;
+                    moodCounts[m] = (moodCounts[m] || 0) + 1;
+                }
+
+                weekData.push({
+                    dayName: days[d.getDay()],
+                    entry: dayEntry,
+                    isToday: i === 0
+                });
+            }
+
+            // Determine most common mood
+            let mostlyMood = 'Calm';
+            let maxCount = 0;
+            for (const [m, count] of Object.entries(moodCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    mostlyMood = m;
+                }
+            }
+
+            if (Object.keys(moodCounts).length === 0) {
+                mostlyText.innerText = "No data yet";
+                mostlyText.style.color = "#798098"; // neutral
+            } else {
+                mostlyText.innerText = `Mostly ${mostlyMood}`;
+                // Set color to the most common mood's color if we have one
+                const mmEntry = history.find(h => h.mood === mostlyMood);
+                if (mmEntry) {
+                    mostlyText.style.color = mmEntry.color;
+                }
+            }
+
+            // Render bars
+            chart.innerHTML = '';
+            weekData.forEach((data, index) => {
+                const hasData = data.entry !== null;
+                const height = hasData ? (moodHeights[data.entry.mood] || '60%') : '15%';
+                // convert hex to rgba for shadow
+                let color = hasData ? data.entry.color : 'rgba(255,255,255,0.1)';
+                const isTodayStr = data.isToday ? 'text-on-surface font-bold' : 'text-on-surface-variant';
+                
+                let shadow = '';
+                if (hasData && data.isToday) {
+                    // Quick hex to rgba for soft shadow
+                    shadow = `box-shadow: 0 0 15px ${color}80;`;
+                }
+
+                const html = `
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full rounded-t-lg mood-bar" style="background-color: ${color}; height: 0%; transition: height 1s ease-out; ${shadow}" data-target-height="${height}"></div>
+                    <span class="text-[10px] ${isTodayStr}">${data.dayName}</span>
+                </div>
+                `;
+                chart.insertAdjacentHTML('beforeend', html);
+            });
+
+            // Animate bars
+            setTimeout(() => {
+                const bars = chart.querySelectorAll('.mood-bar');
+                bars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.height = bar.getAttribute('data-target-height');
+                    }, index * 100);
+                });
+            }, 100);
+        }
+
+        // --- Spotify Logic ---
+        function toggleSpotify() {
+            let isConnected = localStorage.getItem('spotify_connected') !== 'false';
+            
+            if (!isConnected) {
+                // Simulate OAuth flow
+                alert('Redirecting to Spotify for authorization...');
+                setTimeout(() => {
+                    localStorage.setItem('spotify_connected', 'true');
+                    updateSpotifyUI();
+                    alert('Successfully linked Spotify account!');
+                }, 1000);
+            } else {
+                if(confirm('Are you sure you want to disconnect your Spotify account?')) {
+                    localStorage.setItem('spotify_connected', 'false');
+                    updateSpotifyUI();
+                }
+            }
+        }
+
+        function updateSpotifyUI() {
+            let isConnected = localStorage.getItem('spotify_connected') !== 'false'; // default true
+            const spotifyStatus = document.getElementById('spotify-status-badge');
+            if(spotifyStatus) {
+                if (isConnected) {
+                    spotifyStatus.innerText = "Connected";
+                    spotifyStatus.className = "text-[10px] text-secondary bg-secondary/10 px-2 py-0.5 rounded-full transition-colors";
+                } else {
+                    spotifyStatus.innerText = "Connect Account";
+                    spotifyStatus.className = "text-[10px] text-on-surface-variant bg-white/10 px-2 py-0.5 rounded-full transition-colors";
+                }
+            }
+        }
+
+        // --- Load user data ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSpotifyUI();
+
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            loadProfile();
+            renderWeeklyVibe();
+        });
+    </script>
+
+
+  <script id="smart-overlay-script">
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Identify if we are on a Mood Page (where music plays)
+      const isMoodPage = ['Calm.html', 'Energetic.html', 'Melancholic.html', 'Radiant.html'].some(p => window.location.pathname.endsWith(p));
+      
+      if (isMoodPage && !document.getElementById('app-overlay')) {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'app-overlay';
+          iframe.style.cssText = 'display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:9999; border:none; background-color:#131315;';
+          document.body.appendChild(iframe);
+          
+          window.addEventListener('message', (e) => {
+              if (e.data === 'closeOverlay') {
+                  iframe.style.display = 'none';
+                  iframe.src = '';
+                  document.body.style.overflow = '';
+              } else if (e.data && e.data.action === 'changeMood') {
+                  window.location.href = e.data.page;
+              }
+          });
+      }
+
+      // 2. Intercept Nav Clicks
+      const navLinks = document.querySelectorAll('nav a, nav button, [onclick^="window.location"]');
+      navLinks.forEach(link => {
+          const hasClick = link.getAttribute('onclick');
+          
+          link.addEventListener('click', (e) => {
+              let href = link.getAttribute('href');
+              if (!href && hasClick) {
+                  const match = hasClick.match(/'([^']+)'/);
+                  if(match) href = match[1];
+              }
+              if (!href) return;
+              if(!href.endsWith('.html') && !href.endsWith('.php')) return;
+              
+              if (window.self !== window.top) {
+                  // WE ARE INSIDE THE OVERLAY
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (href === 'Home.html') {
+                      window.parent.postMessage('closeOverlay', '*');
+                  } else {
+                      window.location.href = href; 
+                  }
+              } else {
+                  // WE ARE THE MAIN WINDOW
+                  if (isMoodPage) {
+                      if (href === 'History.html' || href === 'Profile.html' || href === 'Settings.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.body.style.overflow = 'hidden'; 
+                          document.getElementById('app-overlay').src = href;
+                          document.getElementById('app-overlay').style.display = 'block';
+                      } else if (href === 'Home.html') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          document.getElementById('app-overlay').style.display = 'none';
+                          document.getElementById('app-overlay').src = '';
+                          document.body.style.overflow = '';
+                      }
+                  }
+              }
+          }, true);
+      });
+      
+      // 3. Special handling for History cards inside the overlay
+      if (window.self !== window.top && window.location.pathname.endsWith('History.html')) {
+          const histContainer = document.getElementById('history-list');
+          if (histContainer) {
+              histContainer.addEventListener('click', (e) => {
+                  const item = e.target.closest('[onclick^="window.location"]');
+                  if (item) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const match = item.getAttribute('onclick').match(/'([^']+)'/);
+                      if (match) {
+                          window.parent.postMessage({action: 'changeMood', page: match[1]}, '*');
+                      }
+                  }
+              }, true); 
+          }
+      }
+    });
+  </script>
+</body>
+
+</html>
