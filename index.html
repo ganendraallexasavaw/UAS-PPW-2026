@@ -270,7 +270,7 @@
         localStorage.setItem('moodMusic_users', JSON.stringify(users));
     }
 
-    function handleRegister() {
+    async function handleRegister() {
         const name = document.getElementById('register-name').value.trim();
         const email = document.getElementById('register-email').value.trim();
         const password = document.getElementById('register-password').value;
@@ -286,34 +286,30 @@
             return;
         }
 
-        const users = getUsers();
-        if (users.find(u => u.email === email)) {
-            showMsg(msgEl, 'Email sudah terdaftar!', true);
-            return;
+        try {
+            const response = await fetch('api/auth.php?action=register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            });
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                // Auto-login locally using the returned user info
+                localStorage.setItem('currentUser', JSON.stringify(result.user));
+                showMsg(msgEl, 'Akun berhasil dibuat! Mengalihkan...', false);
+                setTimeout(() => {
+                    window.location.href = 'MoodDetect.html';
+                }, 1000);
+            } else {
+                showMsg(msgEl, result.message, true);
+            }
+        } catch (error) {
+            showMsg(msgEl, 'Terjadi kesalahan jaringan.', true);
         }
-
-        // Create new user
-        const newUser = {
-            id: Date.now(),
-            name: name,
-            email: email,
-            password: password,
-            avatar: '',
-            createdAt: new Date().toISOString()
-        };
-        users.push(newUser);
-        saveUsers(users);
-
-        // Auto-login
-        localStorage.setItem('currentUser', JSON.stringify(newUser));
-        
-        showMsg(msgEl, 'Akun berhasil dibuat! Mengalihkan...', false);
-        setTimeout(() => {
-            window.location.href = 'MoodDetect.html';
-        }, 1000);
     }
 
-    function handleLogin() {
+    async function handleLogin() {
         const email = document.getElementById('login-email').value.trim();
         const password = document.getElementById('login-password').value;
         const errEl = document.getElementById('login-error');
@@ -323,17 +319,24 @@
             return;
         }
 
-        const users = getUsers();
-        const user = users.find(u => u.email === email && u.password === password);
+        try {
+            const response = await fetch('api/auth.php?action=login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const result = await response.json();
 
-        if (!user) {
-            showMsg(errEl, 'Email atau password salah!', true);
-            return;
+            if (result.status === 'success') {
+                // Set current user
+                localStorage.setItem('currentUser', JSON.stringify(result.user));
+                window.location.href = 'MoodDetect.html';
+            } else {
+                showMsg(errEl, result.message, true);
+            }
+        } catch (error) {
+            showMsg(errEl, 'Terjadi kesalahan jaringan.', true);
         }
-
-        // Set current user
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        window.location.href = 'MoodDetect.html';
     }
 
     function showMsg(el, text, isError) {

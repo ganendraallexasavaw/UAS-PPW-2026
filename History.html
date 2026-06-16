@@ -255,19 +255,34 @@
         });
 
         // Load dynamic mood for today and render full history
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", async () => {
             const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
             if (user && user.avatar) {
                 const avatarImg = document.getElementById('header-avatar');
                 if(avatarImg) avatarImg.src = user.avatar;
             }
 
-            const historyData = JSON.parse(localStorage.getItem('moodHistory') || '[]');
             const container = document.getElementById('history-timeline');
             if(!container) return;
 
             // Clear existing except timeline
             container.innerHTML = '<div class="absolute left-[15px] top-4 bottom-4 timeline-line"></div>';
+
+            let historyData = [];
+            if (user && user.id) {
+                try {
+                    const response = await fetch(`api/mood_history.php?action=get&user_id=${user.id}`);
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        historyData = result.data;
+                    }
+                } catch(e) {
+                    console.error("Gagal mengambil riwayat dari server", e);
+                }
+            } else {
+                container.innerHTML += '<p class="text-on-surface-variant text-center py-10">Silakan login untuk melihat riwayat.</p>';
+                return;
+            }
 
             const moodIcons = {
                 'Calm': 'water',

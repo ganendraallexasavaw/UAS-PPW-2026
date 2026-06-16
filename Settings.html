@@ -402,7 +402,7 @@
 
     <script>
         // --- Load user data ---
-        function loadSettings() {
+        async function loadSettings() {
             const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
             if (user) {
                 document.getElementById('settings-name').innerText = user.name || 'User';
@@ -410,6 +410,20 @@
                 if (user.avatar) {
                     document.getElementById('settings-avatar').src = user.avatar;
                     document.getElementById('header-avatar').src = user.avatar;
+                }
+                
+                // Fetch settings from DB
+                try {
+                    const response = await fetch(`api/user_profile.php?action=get&user_id=${user.id}`);
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        const data = result.data;
+                        if(data.dark_mode !== null) localStorage.setItem('pref_darkmode', data.dark_mode == 1 ? 'true' : 'false');
+                        if(data.auto_detect !== null) localStorage.setItem('pref_autodetect', data.auto_detect == 1 ? 'true' : 'false');
+                        if(data.language !== null) localStorage.setItem('pref_lang', data.language);
+                    }
+                } catch(e) {
+                    console.error("Gagal memuat pengaturan", e);
                 }
             }
 
@@ -425,6 +439,31 @@
 
             // Apply Spotify state
             updateSpotifyUI();
+        }
+
+        // --- Sync to DB ---
+        async function savePreferencesToDB() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (user && user.id) {
+                const darkMode = localStorage.getItem('pref_darkmode') === 'true';
+                const autoDetect = localStorage.getItem('pref_autodetect') === 'true';
+                const language = localStorage.getItem('pref_lang') || 'en';
+                
+                try {
+                    await fetch('api/user_profile.php?action=update_settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: user.id,
+                            dark_mode: darkMode,
+                            auto_detect: autoDetect,
+                            language: language
+                        })
+                    });
+                } catch(e) {
+                    console.error("Gagal menyimpan pengaturan ke database", e);
+                }
+            }
         }
 
         // --- Preferences Logic ---
@@ -461,6 +500,8 @@
             } else if (key === 'autodetect') {
                 if (isActive) alert("Auto-Detect Mood enabled. The scanner will run automatically when opened.");
             }
+            
+            savePreferencesToDB();
         }
 
         function applyDarkMode(isDark) {
@@ -514,6 +555,7 @@
             lang = lang === 'en' ? 'id' : 'en';
             localStorage.setItem('pref_lang', lang);
             applyLanguage(lang);
+            savePreferencesToDB();
         }
 
         function applyLanguage(lang) {

@@ -314,24 +314,32 @@
             }
         }
 
-        function selectMood(moodKey, colorHex, moodName) {
+        async function selectMood(moodKey, colorHex, moodName) {
             // Visual feedback before redirecting
             document.getElementById('bg-blob').style.backgroundColor = `${colorHex}40`; // 40 is hex for 25% opacity
 
-            // Save to localStorage
+            // Save to localStorage for UI state
             localStorage.setItem('userMood', moodKey);
             localStorage.setItem('userMoodName', moodName);
             localStorage.setItem('userMoodColor', colorHex);
 
-            // Add to history if doesn't exist
-            let history = JSON.parse(localStorage.getItem('moodHistory') || '[]');
-            history.unshift({
-                mood: moodName,
-                key: moodKey,
-                date: new Date().toISOString(),
-                color: colorHex
-            });
-            localStorage.setItem('moodHistory', JSON.stringify(history));
+            // Add to history in database
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user && user.id) {
+                try {
+                    await fetch('api/mood_history.php?action=save', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: user.id,
+                            mood_name: moodName,
+                            note: 'Detected from Mood Scanner'
+                        })
+                    });
+                } catch (e) {
+                    console.error("Gagal menyimpan ke database", e);
+                }
+            }
 
             // Redirect to Home
             document.getElementById('title-text').innerText = `Curating your ${moodName} sanctuary...`;

@@ -444,7 +444,7 @@
             modal.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        function saveProfile() {
+        async function saveProfile() {
             const newName = document.getElementById('edit-name').value.trim();
             if (!newName) {
                 alert('Nama tidak boleh kosong!');
@@ -452,26 +452,38 @@
             }
 
             const user = getCurrentUser();
-            if (user) {
-                user.name = newName;
-                localStorage.setItem('currentUser', JSON.stringify(user));
+            if (user && user.id) {
+                try {
+                    const response = await fetch('api/user_profile.php?action=update_profile', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: user.id,
+                            username: newName,
+                            email: user.email // send existing email
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        // Update local user
+                        user.name = newName;
+                        localStorage.setItem('currentUser', JSON.stringify(user));
 
-                // Sync to users list
-                const users = JSON.parse(localStorage.getItem('moodMusic_users') || '[]');
-                const idx = users.findIndex(u => u.email === user.email);
-                if (idx !== -1) {
-                    users[idx].name = newName;
-                    localStorage.setItem('moodMusic_users', JSON.stringify(users));
+                        // Update UI
+                        document.getElementById('profile-name').innerText = newName;
+
+                        // Show success
+                        document.getElementById('edit-success').classList.remove('hidden');
+                        setTimeout(() => {
+                            closeEditModal();
+                        }, 1000);
+                    } else {
+                        alert(result.message);
+                    }
+                } catch(e) {
+                    alert('Gagal terhubung ke server');
                 }
-
-                // Update UI
-                document.getElementById('profile-name').innerText = newName;
-
-                // Show success
-                document.getElementById('edit-success').classList.remove('hidden');
-                setTimeout(() => {
-                    closeEditModal();
-                }, 1000);
             }
         }
 
